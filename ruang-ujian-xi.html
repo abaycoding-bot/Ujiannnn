@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Ujian XI — Biologi & Fisika</title>
+<style>
+:root{--blue:#3967ed;--ink:#172238;--muted:#718096;--line:#e0e5ec;--bg:#f3f5f9;--soft:#f5f7fb;--green:#eefaF2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 22px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 22px;font-weight:850;letter-spacing:.2px}.brand{display:flex;align-items:center;gap:9px}.dot{width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,#6ca8f4,#2753bd)}.pill{background:white;border:1px solid var(--line);border-radius:24px;padding:8px 15px;color:#687487;font-size:13px;font-weight:750}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px rgba(22,35,57,.025)}
+.hero{padding:38px;margin-bottom:18px;background:linear-gradient(115deg,#fff 0%,#f1f4ff 100%)}.eyebrow{font-weight:850;color:var(--blue);font-size:14px;letter-spacing:.35px}.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.13;letter-spacing:-1.5px;margin:15px 0 14px}.sub{color:var(--muted);margin:0 0 18px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#f3f5f9;border-radius:13px;padding:12px 16px;min-width:126px}.stat b{display:block;font-size:19px}.stat span{font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:800;font-size:14px;cursor:pointer;background:#edf1f7;color:#1d2b41}.btn.primary{background:var(--blue);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:hover{filter:brightness(.98)}.note{color:var(--muted);margin:18px 0 0}.coverage{padding:25px 27px}.coverage b{display:block;margin-bottom:14px}.coverage p{color:var(--muted);margin:0}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.subject{border:1.5px solid var(--line);border-radius:15px;padding:19px;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}.subject.selected{border-color:var(--blue);background:#f5f7ff;box-shadow:0 0 0 2px #3967ed12}.subject h3{margin:0 0 5px;font-size:19px}.subject p{margin:0;color:var(--muted);font-size:13px}.subject .tag{display:inline-block;margin-top:13px;color:var(--blue);font-size:12px;font-weight:800}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.question-panel{padding:26px}.side{padding:24px}.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800;margin-bottom:12px}.topic{font-size:12px;color:#697588;border:1px solid var(--line);padding:8px 13px;border-radius:22px;font-weight:500}.progress{height:8px;border-radius:9px;background:#edf0f5;overflow:hidden;margin:12px 0 23px}.bar{height:100%;background:var(--blue);width:0}.question{font-size:21px;line-height:1.55;margin:0 0 15px}.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0;cursor:pointer}.option:hover{border-color:#a9bafa}.option.chosen{border-color:var(--blue);background:#fbfcff}.option input{margin-top:4px;accent-color:var(--blue)}.letter{font-weight:800;margin-right:4px}.feedback{border-radius:12px;padding:15px;margin:17px 0;border:1px solid #cfe8d9;background:#effaf3}.feedback.wrong{background:#fff5f3;border-color:#f1d2cc}.feedback b{display:block;margin-bottom:3px}.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}.answered{color:var(--muted)}.side h3{margin:0 0 4px;font-size:14px}.time{font-size:27px;font-weight:850;margin:0 0 10px}.smallmuted{color:var(--muted);font-size:13px}.divider{height:1px;background:var(--line);margin:12px 0}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.num{border:1px solid var(--line);border-radius:9px;background:white;padding:7px 0;cursor:pointer;font-size:13px}.num.active{border:2px solid var(--blue);background:#edf2ff;color:#244fc6}.num.done{background:#eaf7ef;border-color:#bfe2cc}.side .btn{width:100%}.essay{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;resize:vertical}.hidden{display:none!important}.result{padding:32px;text-align:center}.score{font-size:42px;font-weight:900;color:var(--blue)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:28px 0 8px}
+@media(max-width:780px){.wrap{padding:15px}.hero{padding:25px}.exam-layout{grid-template-columns:1fr}.side{order:-1}.numbers{grid-template-columns:repeat(10,1fr)}.question-panel{padding:20px}.subject-grid{grid-template-columns:1fr}.side{padding:18px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><span class="dot"></span> RUANG UJIAN / KELAS XI</div><span class="pill">SAS · Semester 1</span></header>
+<section id="home">
+ <div class="panel hero">
+  <div class="eyebrow">MATAPELAJARAN WAJIB · KELAS XI</div>
+  <h1>Latihan dulu.<br>Siap menghadapi SAS.</h1>
+  <p class="sub">Pilih mata pelajaran untuk memulai simulasi ujian atau mode latihan.</p>
+  <div class="subject-grid">
+   <button class="subject selected" data-subject="bio" onclick="chooseSubject('bio')"><h3>🧬 Biologi XI</h3><p>Sel, jaringan tumbuhan dan hewan, sistem organ manusia, serta Plantae.</p><span class="tag">BIOLOGI · 25 SOAL PG + 5 URAIAN</span></button>
+   <button class="subject" data-subject="fis" onclick="chooseSubject('fis')"><h3>⚛️ Fisika XI</h3><p>Hukum Newton, gravitasi, momentum, rotasi, dan fluida.</p><span class="tag">FISIKA · 30 SOAL PG + 5 URAIAN</span></button>
+  </div>
+  <div class="stats"><div class="stat"><b id="statmc">25</b><span>Pilihan ganda</span></div><div class="stat"><b>90 menit</b><span>Durasi ujian</span></div><div class="stat"><b>5</b><span>Soal uraian latihan</span></div></div>
+  <div class="actions"><button class="btn primary" onclick="startExam('exam')">Simulasi ujian</button><button class="btn" onclick="startExam('practice')">Mode latihan</button></div>
+  <p class="note">Simulasi menggunakan timer 90 menit. Pembahasan muncul setelah jawaban dipilih pada mode latihan.</p>
+ </div>
+ <div class="panel coverage"><b>Cakupan materi</b><p id="coverage">Sejarah dan struktur sel, membran plasma, transpor membran, jaringan tumbuhan dan hewan, Plantae, serta sistem organ manusia.</p></div>
+</section>
+<section id="exam" class="hidden">
+ <div class="exam-layout">
+  <main class="panel question-panel">
+   <div class="qtop"><span id="qcount">SOAL 1 / 25</span><span class="topic" id="topic">Materi</span></div>
+   <div class="progress"><div class="bar" id="bar"></div></div>
+   <div id="qcontent"></div>
+   <div class="navrow"><button class="btn" onclick="move(-1)">← Sebelumnya</button><span class="answered" id="answered">0 dijawab</span><button class="btn primary" onclick="move(1)">Berikutnya →</button></div>
+  </main>
+  <aside class="panel side">
+   <h3 id="mode-label">Mode simulasi</h3><p class="time" id="timer">90:00</p><div class="divider"></div>
+   <h3>Navigasi soal</h3><div class="numbers" id="numbers"></div>
+   <button class="btn" onclick="submitExam()">Kumpulkan jawaban</button>
+   <p class="smallmuted" id="sidehint">Pilih nomor untuk berpindah soal.</p>
+  </aside>
+ </div>
+</section>
+<section id="result" class="panel result hidden"><div class="eyebrow">HASIL LATIHAN</div><h1>Ujian selesai.</h1><div class="score" id="score">0 / 25</div><p id="resulttext" class="sub"></p><button class="btn primary" onclick="backHome()">Kembali ke pilihan mapel</button></section>
+<div class="footer">Disusun berdasarkan indikator kisi-kisi SAS Biologi dan Fisika Kelas XI Tahun Pelajaran 2026/2027.</div>
+</div>
+<script>
+const banks={
+bio:[
+{t:"Sejarah penemuan sel",q:"Tokoh yang mengemukakan teori omnis cellula e cellula pada tahun 1858 adalah …",o:["Robert Hooke","Antonie van Leeuwenhoek","Rudolf Virchow","Matthias Schleiden"],a:2,e:"Rudolf Virchow menyatakan bahwa setiap sel berasal dari sel yang telah ada sebelumnya (omnis cellula e cellula)."},
+{t:"Struktur sel prokariotik",q:"Daerah tempat berkumpulnya DNA pada sel prokariotik yang tidak memiliki membran inti disebut …",o:["Nukleolus","Nukleoid","Ribosom","Vakuola"],a:1,e:"Nukleoid merupakan wilayah sitoplasma tempat materi genetik prokariotik berada tanpa membran inti."},
+{t:"Membran plasma",q:"Komponen utama penyusun lapisan ganda membran plasma adalah …",o:["Fosfolipid","Selulosa","Pati","Asam amino"],a:0,e:"Membran plasma tersusun terutama atas dua lapis fosfolipid (lipid bilayer) dengan protein yang tertanam."},
+{t:"Sitoplasma",q:"Air dalam sitoplasma berperan penting dalam metabolisme sel karena …",o:["Menghentikan seluruh reaksi","Menjadi medium berlangsungnya reaksi metabolisme","Menggantikan fungsi DNA","Membentuk dinding sel"],a:1,e:"Air menjadi pelarut dan medium bagi berbagai reaksi biokimia di dalam sel."},
+{t:"Mitokondria",q:"Pelipatan membran dalam mitokondria yang disebut krista berfungsi memperluas tempat …",o:["Sintesis dinding sel","Respirasi sel dan pembentukan ATP","Penyimpanan air","Pembentukan kromosom"],a:1,e:"Krista memperluas permukaan membran dalam tempat berlangsungnya tahapan respirasi sel penghasil ATP."},
+{t:"Transpor aktif",q:"Pada satu siklus pompa natrium-kalium, ion yang dipompa keluar sel dan masuk sel secara berurutan adalah …",o:["2 Na⁺ keluar dan 3 K⁺ masuk","3 Na⁺ keluar dan 2 K⁺ masuk","3 K⁺ keluar dan 2 Na⁺ masuk","Na⁺ dan K⁺ sama-sama keluar"],a:1,e:"Pompa Na⁺/K⁺ menggunakan ATP untuk memindahkan tiga ion Na⁺ keluar dan dua ion K⁺ masuk."},
+{t:"Osmosis",q:"Kentang yang direndam dalam larutan garam pekat kehilangan massa. Peristiwa ini terjadi karena …",o:["Air masuk ke sel secara osmosis","Air keluar dari sel menuju larutan hipertonik","Garam berubah menjadi air","Dinding sel menyerap seluruh garam"],a:1,e:"Larutan di luar sel lebih hipertonik sehingga air bergerak keluar dari sel melalui osmosis."},
+{t:"Jaringan tumbuhan",q:"Pada batang dikotil, jaringan yang berada di antara xilem dan floem serta berperan dalam pertumbuhan sekunder adalah …",o:["Epidermis","Korteks","Kambium","Empulur"],a:2,e:"Kambium merupakan meristem lateral yang membentuk xilem dan floem sekunder."},
+{t:"Metagenesis lumut",q:"Pada daur hidup lumut, fase haploid yang menghasilkan gamet disebut …",o:["Sporofit","Gametofit","Zigot","Kapsul spora"],a:1,e:"Gametofit merupakan generasi haploid penghasil gamet jantan dan betina."},
+{t:"Sistem pernapasan",q:"Saat inspirasi normal, diafragma berkontraksi sehingga …",o:["Volume rongga dada mengecil dan tekanan naik","Volume rongga dada membesar dan tekanan turun","Tekanan paru-paru naik di atas tekanan atmosfer","Udara terdorong keluar"],a:1,e:"Kontraksi diafragma memperbesar volume rongga dada, menurunkan tekanan, dan menyebabkan udara masuk sesuai Hukum Boyle."},
+{t:"Teori sel",q:"Pasangan tokoh dan gagasan teori sel yang tepat adalah …",o:["Schleiden – semua hewan tersusun atas sel","Schwann – semua tumbuhan tersusun atas sel","Virchow – omnis cellula e cellula","Hooke – setiap sel berasal dari sel sebelumnya"],a:2,e:"Rudolf Virchow mengemukakan omnis cellula e cellula. Schleiden untuk tumbuhan, Schwann untuk hewan."},
+{t:"Komponen kimiawi sel",q:"Pasangan komponen organik, unit penyusun, dan fungsinya yang tepat adalah …",o:["Protein – asam amino – penyusun membran dan enzim","Karbohidrat – asam lemak – sumber energi utama","Asam nukleat – glukosa – pembawa informasi genetik","Lemak – nukleotida – cadangan energi jangka panjang"],a:0,e:"Protein tersusun atas asam amino dan berfungsi sebagai enzim serta komponen struktural membran."},
+{t:"Fungsi membran plasma",q:"Fungsi utama membran plasma yang bersifat selektif permeabel adalah …",o:["Menyimpan materi genetik","Mengatur keluar-masuknya zat ke dalam sel","Tempat berlangsungnya fotosintesis","Membentuk dinding sel"],a:1,e:"Membran plasma mengatur lalu lintas zat secara selektif sehingga menjaga homeostatis sel."},
+{t:"Osmosis – plasmolisis",q:"Sel tumbuhan yang direndam dalam larutan hipertonik akan mengalami …",o:["Turgiditas","Plasmolisis","Sitokinesis","Endositosis"],a:1,e:"Pada larutan hipertonik, air keluar dari sel sehingga protoplas mengerut (plasmolisis)."},
+{t:"Turgiditas",q:"Sel epidermis umbi bawang merah yang direndam dalam akuades akan menjadi turgid karena …",o:["Air keluar dari sel menuju larutan hipotonik","Air masuk ke dalam sel dari larutan hipotonik","Garam masuk ke dalam vakuola","Dinding sel rusak"],a:1,e:"Akuades bersifat hipotonik terhadap cairan sel sehingga air masuk dan sel menjadi turgid."},
+{t:"Anatomi batang dikotil",q:"Jaringan yang terletak paling dalam pada batang dikotil dan berfungsi menyimpan cadangan makanan adalah …",o:["Epidermis","Korteks","Xilem","Empulur (pith)"],a:3,e:"Empulur (pith) terletak di pusat batang dikotil dan sering berfungsi menyimpan cadangan makanan."},
+{t:"Anatomi daun",q:"Modifikasi struktur daun yang umum dijumpai pada tumbuhan di lingkungan panas dan kering adalah …",o:["Kutikula tebal dan stomata banyak di permukaan atas","Kutikula tipis dan stomata terbuka lebar","Kutikula tebal serta stomata terlindung atau sedikit","Mesofil hanya terdiri atas jaringan spons"],a:2,e:"Adaptasi xerofit meliputi kutikula tebal dan stomata yang terlindung/sedikit untuk mengurangi transpirasi."},
+{t:"Metagenesis lumut",q:"Urutan fase daur hidup lumut yang benar adalah …",o:["Spora → protonema → gametofit → zigot → sporofit","Zigot → gametofit → spora → sporofit","Sporofit → gametofit → spora → protonema","Gametofit → sporofit → protonema → spora"],a:0,e:"Spora tumbuh menjadi protonema, lalu gametofit, fertilisasi menghasilkan zigot yang tumbuh menjadi sporofit."},
+{t:"Alat reproduksi lumut",q:"Struktur alat kelamin betina pada lumut yang berbentuk seperti botol dan menghasilkan ovum disebut …",o:["Anteridium","Arkegonium","Sporangium","Protonema"],a:1,e:"Arkegonium adalah gametangium betina berbentuk botol yang menghasilkan ovum."},
+{t:"Jaringan epitel",q:"Jenis jaringan epitel yang melapisi alveolus paru-paru dan memudahkan difusi gas adalah …",o:["Epitel pipih selapis","Epitel silindris berlapis","Epitel kubus berlapis","Epitel silindris bersilia"],a:0,e:"Epitel pipih selapis memungkinkan difusi gas yang efisien di alveolus."},
+{t:"Jaringan ikat",q:"Jaringan ikat padat yang menghubungkan tulang dengan tulang di sekitar sendi lutut disebut …",o:["Tendon","Ligamen","Kartilago hialin","Jaringan adiposa"],a:1,e:"Ligamen adalah jaringan ikat padat yang menghubungkan tulang dengan tulang."},
+{t:"Sistem organ – homeostatis",q:"Pengeluaran keringat saat cuaca panas melibatkan kerja sama antara …",o:["Jaringan epitel kelenjar dan sistem saraf","Jaringan otot dan sistem pencernaan","Jaringan ikat dan sistem pernapasan","Jaringan saraf dan sistem rangka"],a:0,e:"Kelenjar keringat (epitel kelenjar) dikontrol oleh sistem saraf untuk menjaga suhu tubuh."},
+{t:"Sistem ekskresi – termoregulasi",q:"Respons fisiologis kulit ketika suhu darah meningkat setelah beraktivitas di bawah terik matahari adalah …",o:["Vasokonstriksi pembuluh darah dan kelenjar keringat tidak aktif","Vasodilatasi pembuluh darah dan peningkatan pengeluaran keringat","Pembuluh darah menyempit dan produksi urin meningkat","Kelenjar keringat berhenti dan rambut tegak"],a:1,e:"Vasodilatasi dan keringat membantu melepaskan panas sehingga suhu tubuh turun."},
+{t:"Sistem pencernaan",q:"Dampak langsung berkurangnya produksi saliva (xerostomia) terhadap proses pencernaan adalah …",o:["Pencernaan protein di lambung meningkat","Pemecahan karbohidrat di mulut berkurang dan mulut menjadi kering","Emulsifikasi lemak di usus meningkat","Penyerapan air di usus besar meningkat"],a:1,e:"Saliva mengandung amilase dan melembabkan makanan; kekurangannya mengganggu pencernaan awal karbohidrat dan kondisi rongga mulut."},
+{t:"Sistem sirkulasi – pembekuan darah",q:"Kekurangan ion Ca²⁺ dan vitamin K dapat menghambat tahapan pembekuan darah pada …",o:["Pembentukan trombosit","Aktivasi faktor pembekuan dan pembentukan trombin","Pengikatan oksigen oleh hemoglobin","Pembentukan eritrosit"],a:1,e:"Ca²⁺ dan vitamin K berperan penting dalam kaskade pembekuan darah menuju pembentukan trombin dan fibrin."}
+],
+fis:[
+{t:"Hukum Newton — gaya gesek",q:"Sebuah balok bergerak ke kanan di atas lantai kasar. Arah gaya gesek kinetik pada balok adalah …",o:["Ke kanan","Ke kiri","Ke atas","Ke bawah"],a:1,e:"Gaya gesek kinetik arahnya berlawanan dengan arah gerak relatif permukaan."},
+{t:"Hukum Newton — sistem katrol",q:"Dua benda bermassa berbeda dihubungkan tali melalui katrol ideal. Jika massa benda A lebih besar daripada B, maka sistem bergerak …",o:["A naik dan B turun","A turun dan B naik","Keduanya diam selalu","Keduanya bergerak ke atas"],a:1,e:"Pada sistem Atwood ideal, benda yang massanya lebih besar bergerak turun."},
+{t:"Hukum III Newton",q:"Pasangan gaya aksi-reaksi memiliki sifat …",o:["Bekerja pada benda yang sama","Sama besar, berlawanan arah, dan bekerja pada dua benda berbeda","Selalu saling meniadakan pada satu benda","Memiliki arah yang sama"],a:1,e:"Gaya aksi-reaksi sama besar dan berlawanan arah, tetapi bekerja pada dua objek berbeda."},
+{t:"Gravitasi Newton",q:"Jika jarak antara dua benda bermassa diperbesar menjadi dua kali semula, gaya gravitasi menjadi …",o:["Dua kali semula","Empat kali semula","Setengah kali semula","Seperempat kali semula"],a:3,e:"Gaya gravitasi berbanding terbalik dengan kuadrat jarak, sehingga menjadi 1/4."},
+{t:"Hukum Kepler",q:"Menurut Hukum III Kepler, kuadrat periode revolusi planet sebanding dengan …",o:["Pangkat tiga jarak rata-rata planet ke Matahari","Kuadrat massa planet","Pangkat dua kecepatan planet","Jari-jari planet"],a:0,e:"Hukum III Kepler menyatakan T² sebanding dengan r³ untuk orbit yang mengitari pusat massa yang sama."},
+{t:"Momentum",q:"Impuls pada sebuah benda sama dengan perubahan …",o:["Energi potensial","Momentum","Massa","Jarak"],a:1,e:"Impuls merupakan hasil kali gaya dan selang waktu serta sama dengan perubahan momentum."},
+{t:"Tumbukan",q:"Tumbukan dengan koefisien restitusi e = 1 disebut tumbukan …",o:["Tidak lenting sama sekali","Lenting sebagian","Lenting sempurna","Plastis"],a:2,e:"Pada tumbukan lenting sempurna, koefisien restitusi bernilai satu."},
+{t:"Momen gaya",q:"Momen gaya terhadap poros akan semakin besar jika …",o:["Lengan gaya makin pendek","Gaya tegak lurus dan lengan momennya makin panjang","Gaya sejajar lengan momen","Gaya bernilai nol"],a:1,e:"Besar torsi adalah τ = r F sin θ; nilainya maksimum saat gaya tegak lurus lengan."},
+{t:"Hukum Archimedes",q:"Gaya ke atas yang dialami benda tercelup dalam fluida besarnya sama dengan …",o:["Berat benda di udara","Berat fluida yang dipindahkan","Massa benda","Tekanan atmosfer"],a:1,e:"Prinsip Archimedes menyatakan gaya apung sama dengan berat fluida yang dipindahkan."},
+{t:"Hukum Pascal",q:"Pada alat hidrolik ideal, tekanan yang diberikan pada fluida tertutup akan …",o:["Diteruskan sama besar ke segala arah","Hanya diteruskan ke bawah","Hilang di dalam fluida","Berubah menjadi massa"],a:0,e:"Hukum Pascal menyatakan tekanan pada fluida tertutup diteruskan sama besar ke segala arah."},
+{t:"Hukum II Newton",q:"Sebuah benda bermassa 2 kg dikenai gaya resultant 10 N. Percepatan benda tersebut adalah …",o:["2 m/s²","5 m/s²","10 m/s²","20 m/s²"],a:1,e:"Dari ΣF = m a → a = F/m = 10/2 = 5 m/s²."},
+{t:"Gaya normal bidang miring",q:"Besar gaya normal pada benda di bidang miring sudut θ lebih kecil daripada di bidang datar karena …",o:["Komponen berat tegak lurus bidang lebih kecil (N = mg cos θ)","Gesekan menjadi nol","Gaya gravitasi hilang","Benda selalu bergerak naik"],a:0,e:"Pada bidang miring, N = mg cos θ, sehingga N lebih kecil daripada mg."},
+{t:"Energi mekanik satelit",q:"Energi mekanik satelit yang mengorbit Bumi bersifat …",o:["Positif dan sebanding dengan jarak","Negatif dan berbanding terbalik dengan jari-jari orbit","Nol selalu","Positif dan berbanding terbalik dengan massa"],a:1,e:"Energi mekanik satelit E = −GMm/(2r) bersifat negatif dan bergantung pada r."},
+{t:"Hukum III Kepler perhitungan",q:"Jika periode planet A adalah 8 kali periode planet B, maka perbandingan jarak rata-rata A terhadap B adalah …",o:["2 : 1","4 : 1","8 : 1","16 : 1"],a:1,e:"Dari T² ∝ r³ → (TA/TB)² = (rA/rB)³ → 64 = (rA/rB)³ → rA/rB = 4."},
+{t:"Percepatan gravitasi planet",q:"Percepatan gravitasi di permukaan planet berbanding lurus dengan …",o:["Massa planet dan berbanding terbalik dengan kuadrat jari-jari","Jari-jari planet saja","Massa planet saja","Kecepatan rotasi planet"],a:0,e:"g = GM/R², sehingga g sebanding dengan M dan berbanding terbalik dengan R²."},
+{t:"Sifat gaya gravitasi",q:"Gaya gravitasi antara dua benda bermassa selalu …",o:["Menarik dan sebanding dengan hasil kali massa","Menolak dan sebanding dengan jarak","Menarik hanya jika benda bermuatan","Nol jika benda diam"],a:0,e:"Gaya gravitasi Newton bersifat menarik dan F = G m₁m₂/r²."},
+{t:"Bunyi Hukum Kepler",q:"Hukum I Kepler menyatakan bahwa …",o:["Planet bergerak dalam orbit elips dengan Matahari di salah satu fokus","Kuadrat periode sebanding dengan pangkat tiga jarak","Garis bayangan menyapu luas sama dalam waktu sama","Gaya gravitasi sebanding dengan massa"],a:0,e:"Hukum I Kepler: orbit planet berbentuk elips dengan pusat massa di salah satu fokus."},
+{t:"Perubahan energi kinetik tumbukan",q:"Pada tumbukan tidak lenting sama sekali (e = 0), energi kinetik sistem …",o:["Bertambah","Tetap","Sebagian atau seluruhnya berubah menjadi bentuk lain","Selalu menjadi nol"],a:2,e:"Pada tumbukan inelastis sempurna, sebagian atau seluruh energi kinetik diubah menjadi bentuk lain (panas, deformasi)."},
+{t:"Impuls dari grafik",q:"Impuls sama dengan luas di bawah grafik …",o:["Gaya terhadap waktu","Kecepatan terhadap waktu","Posisi terhadap waktu","Percepatan terhadap jarak"],a:0,e:"Impuls = ∫ F dt, sehingga sama dengan luas grafik F–t."},
+{t:"Kekekalan momentum",q:"Dua benda bertumbukan dan tidak ada gaya luar, maka …",o:["Momentum total sistem tetap","Energi kinetik selalu tetap","Kecepatan masing-masing tetap","Massa berubah"],a:0,e:"Hukum kekekalan momentum berlaku jika resultan gaya luar nol."},
+{t:"Jenis tumbukan",q:"Koefisien restitusi 0 < e < 1 menunjukkan tumbukan …",o:["Lenting sempurna","Tidak lenting sama sekali","Lenting sebagian (inelastis)","Tidak mungkin terjadi"],a:2,e:"0 < e < 1 adalah tumbukan lenting sebagian (inelastis)."},
+{t:"Gaya rata-rata impuls",q:"Bola bermassa 0,5 kg berubah kecepatan dari 10 m/s menjadi 0 dalam 0,02 s. Besar gaya rata-rata yang bekerja adalah …",o:["25 N","250 N","500 N","1000 N"],a:1,e:"Δp = mΔv = 0,5 × (−10) = −5 kg m/s; F_avg = Δp/Δt = −5/0,02 = −250 N (besar 250 N)."},
+{t:"Penerapan impuls",q:"Contoh penerapan konsep impuls untuk memperkecil gaya adalah …",o:["Menggunakan airbag atau matras pada pendaratan","Memperkecil waktu kontak","Meningkatkan massa benda","Menghilangkan momentum"],a:0,e:"Memperpanjang waktu kontak (airbag, matras) memperkecil gaya rata-rata untuk Δp yang sama."},
+{t:"Faktor momen gaya",q:"Faktor yang memengaruhi besar momen gaya adalah …",o:["Besar gaya, panjang lengan momen, dan sudut antara gaya dengan lengan","Hanya massa benda","Hanya kecepatan sudut","Hanya momen inersia"],a:0,e:"τ = r F sin θ bergantung pada F, r, dan θ."},
+{t:"Energi kinetik menggelinding",q:"Energi kinetik total benda tegar yang menggelinding adalah jumlah dari …",o:["Energi kinetik translasi dan rotasi","Hanya energi potensial","Hanya energi kinetik translasi","Energi dalam dan panas"],a:0,e:"EK total = ½ mv² + ½ I ω² untuk benda yang menggelinding tanpa slip."},
+{t:"Perhitungan momen gaya",q:"Gaya 20 N bekerja tegak lurus pada ujung batang sepanjang 0,5 m. Besar momen gaya terhadap poros di ujung lain adalah …",o:["5 Nm","10 Nm","20 Nm","40 Nm"],a:1,e:"τ = r F sin 90° = 0,5 × 20 × 1 = 10 Nm."},
+{t:"Momen inersia",q:"Momen inersia sistem partikel terhadap sumbu putar bergantung pada …",o:["Distribusi massa dan jarak partikel terhadap sumbu","Hanya kecepatan sudut","Hanya gaya yang bekerja","Hanya energi kinetik"],a:0,e:"I = Σ m r²; bergantung pada massa dan jaraknya terhadap sumbu."},
+{t:"Hubungan τ, I, α",q:"Jika momen inersia diperbesar dengan distribusi massa lebih jauh dari sumbu, maka untuk torsi sama, percepatan sudut akan …",o:["Membesar","Mengecil","Tetap","Menjadi nol"],a:1,e:"Dari τ = I α → α = τ/I; I lebih besar menyebabkan α lebih kecil."},
+{t:"Keseimbangan benda tegar",q:"Syarat keseimbangan benda tegar adalah resultan gaya dan resultan momen gaya sama dengan …",o:["Nol","Massa benda","Berat benda","Percepatan gravitasi"],a:0,e:"ΣF = 0 dan Στ = 0 adalah syarat keseimbangan benda tegar."},
+{t:"Tekanan hidrostatis",q:"Tekanan hidrostatis pada kedalaman tertentu dalam fluida homogen bergantung pada …",o:["Kedalaman, massa jenis fluida, dan gravitasi","Hanya volume wadah","Hanya bentuk wadah","Kecepatan aliran saja"],a:0,e:"P = ρ g h; bergantung pada ρ, g, dan h."}
+]
+};
+const essays={
+bio:[
+"Jelaskan fungsi bagian-bagian mikroskop yang digunakan untuk mengatur fokus dan pencahayaan saat mengamati preparat.",
+"Sebutkan dua struktur khas sel tumbuhan beserta fungsinya, lalu sebutkan tiga macam plastida.",
+"Gambarkan secara berurutan dan jelaskan mekanisme pinositosis pada membran sel.",
+"Sebutkan dan jelaskan macam-macam bentuk sklereid pada jaringan sklerenkim tumbuhan.",
+"Sebutkan lima contoh tulang penyusun rangka manusia dan letaknya."
+],
+fis:[
+"Uraikan cara menentukan percepatan dan tegangan tali pada sistem dua benda yang dihubungkan katrol ideal.",
+"Jelaskan cara menghitung percepatan gravitasi pada ketinggian tertentu dari permukaan planet.",
+"Sebuah benda bertumbukan dengan benda lain. Jelaskan penerapan hukum kekekalan momentum untuk menentukan kecepatan setelah tumbukan.",
+"Jelaskan konsep energi kinetik pada benda tegar yang menggelinding dan besaran yang memengaruhinya.",
+"Jelaskan hubungan gaya apung, volume fluida yang dipindahkan, dan massa jenis fluida berdasarkan Hukum Archimedes."
+]
+};
+let subject="bio",mode="exam",idx=0,answers={},remaining=5400,clock=null;
+function chooseSubject(s){
+  subject=s;
+  document.querySelectorAll(".subject").forEach(x=>x.classList.toggle("selected",x.dataset.subject===s));
+  document.getElementById("statmc").textContent=banks[s].length;
+  document.getElementById("coverage").textContent=s==="bio"
+    ?"Sejarah dan struktur sel, membran plasma, transpor membran, jaringan tumbuhan dan hewan, Plantae, serta sistem organ manusia."
+    :"Hukum Newton, gravitasi dan Kepler, impuls dan momentum, tumbukan, momen gaya, benda tegar, tekanan hidrostatis, Pascal, dan Archimedes.";
+}
+function startExam(m){
+  mode=m;idx=0;answers={};remaining=5400;
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  document.getElementById("mode-label").textContent=m==="exam"?"Mode simulasi":"Mode latihan";
+  document.getElementById("timer").textContent=m==="exam"?"90:00":"Tanpa timer";
+  document.getElementById("sidehint").textContent=m==="exam"?"Waktu berjalan selama simulasi.":"Pembahasan tampil setelah memilih jawaban.";
+  render();
+  clearInterval(clock);
+  if(m==="exam")clock=setInterval(()=>{
+    remaining--;
+    let mm=Math.floor(remaining/60),ss=remaining%60;
+    document.getElementById("timer").textContent=mm+":"+String(ss).padStart(2,"0");
+    if(remaining<=0)submitExam();
+  },1000);
+}
+function render(){
+  let q=banks[subject][idx],letters=["A","B","C","D"];
+  document.getElementById("qcount").textContent=`SOAL ${idx+1} / ${banks[subject].length}`;
+  document.getElementById("topic").textContent=q.t;
+  document.getElementById("bar").style.width=((idx+1)/banks[subject].length*100)+"%";
+  let html=`<h2 class="question">${q.q}</h2>`;
+  q.o.forEach((o,i)=>html+=`<label class="option ${answers[idx]===i?"chosen":""}"><input type="radio" name="answer" ${answers[idx]===i?"checked":""} onchange="selectAnswer(${i})"><span><span class="letter">${letters[i]}.</span> ${o}</span></label>`);
+  if(mode==="practice"&&answers[idx]!==undefined)html+=`<div class="feedback ${answers[idx]===q.a?"":"wrong"}"><b>${answers[idx]===q.a?"Jawaban benar":"Belum tepat"}</b>${q.e}<br><b>Kunci: ${letters[q.a]}</b></div>`;
+  document.getElementById("qcontent").innerHTML=html;
+  document.getElementById("answered").textContent=Object.keys(answers).length+" dijawab";
+  document.getElementById("numbers").innerHTML=banks[subject].map((_,i)=>`<button class="num ${i===idx?"active":""} ${answers[i]!==undefined?"done":""}" onclick="go(${i})">${i+1}</button>`).join("");
+}
+function selectAnswer(n){answers[idx]=n;render()}
+function go(n){idx=n;render()}
+function move(d){idx=Math.max(0,Math.min(banks[subject].length-1,idx+d));render()}
+function submitExam(){
+  clearInterval(clock);
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  let correct=banks[subject].filter((q,i)=>answers[i]===q.a).length;
+  document.getElementById("score").textContent=correct+" / "+banks[subject].length;
+  document.getElementById("resulttext").textContent=`${Object.keys(answers).length} dari ${banks[subject].length} soal telah dijawab. Bagian uraian latihan tersedia di bawah.`;
+  let r=document.getElementById("result");
+  let old=document.getElementById("essaybox");
+  if(old)old.remove();
+  let box=document.createElement("div");
+  box.id="essaybox";
+  box.style.cssText="max-width:760px;text-align:left;margin:25px auto";
+  box.innerHTML="<h2>Latihan soal uraian</h2>"+essays[subject].map((q,i)=>`<p><b>${i+1}. ${q}</b></p><textarea class='essay' placeholder='Tulis jawaban uraian di sini...'></textarea>`).join("");
+  r.appendChild(box);
+}
+function backHome(){
+  clearInterval(clock);
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+chooseSubject("bio");
+</script></body></html>
